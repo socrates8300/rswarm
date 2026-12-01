@@ -237,6 +237,24 @@ mod tests {
         record_budget_exhausted("token_budget");
     }
 
+    #[cfg(feature = "metrics-export")]
+    #[test]
+    fn prometheus_recorder_captures_recorded_metrics() {
+        // Proves the facade and the exporter share one `metrics` crate version.
+        // A split (facade 0.23, exporter on 0.24) compiles but exports nothing.
+        let handle = install_prometheus_recorder().expect("recorder installs once");
+        record_iteration("capture-agent");
+        let scrape = handle.render();
+        assert!(
+            scrape.contains("rswarm_iteration_total"),
+            "scrape missing iteration counter: {scrape}"
+        );
+        assert!(
+            scrape.contains("capture-agent"),
+            "scrape missing label value"
+        );
+    }
+
     #[test]
     fn test_otel_config_defaults() {
         let cfg = OtelConfig::default();
