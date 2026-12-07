@@ -29,7 +29,7 @@ otel = [
 
 [dependencies]
 anyhow = "1.0.103"
-rusqlite = { version = "0.31", features = ["bundled"] }
+rusqlite = { version = "0.43", features = ["bundled"] }
 metrics = "0.24"
 metrics-exporter-prometheus = { version = "0.18", optional = true }
 tokio-postgres = { version = "0.7.18", optional = true, features = ["with-chrono-0_4", "with-serde_json-1"] }
